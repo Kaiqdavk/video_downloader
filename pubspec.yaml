@@ -1,0 +1,17 @@
+name: video_downloader
+description: Baixador de videos
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_yt_dlp: ^0.1.0
+  path_provider: ^2.1.2
+  permission_handler: ^11.3.0
+
+flutter:
+  uses-material-design: true
