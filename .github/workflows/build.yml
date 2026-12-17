@@ -18,17 +18,28 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.0'
+          flutter-version: '3.29.3'
           channel: 'stable'
 
-      - name: Gerar pastas android/ios
-        run: flutter create --platforms=android .
+      - name: Backup lib e pubspec
+        run: |
+          cp pubspec.yaml pubspec.yaml.bak
+          cp lib/main.dart lib/main.dart.bak
+          rm -rf android
+
+      - name: Criar projeto Android
+        run: flutter create --platforms=android --project-name=video_downloader --org=com.example .
+
+      - name: Restaurar lib e pubspec
+        run: |
+          cp pubspec.yaml.bak pubspec.yaml
+          cp lib/main.dart.bak lib/main.dart
+          rm pubspec.yaml.bak lib/main.dart.bak
 
       - name: Reaplicar manifest
         run: |
           cat > android/app/src/main/AndroidManifest.xml << 'MANIFEST'
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-              package="com.example.video_downloader">
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET"/>
               <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
               <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
